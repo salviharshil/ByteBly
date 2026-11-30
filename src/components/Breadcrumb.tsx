@@ -1,19 +1,16 @@
 import React from 'react'
 import { ASSETS } from '../constants/assets'
-import { ScrollRevealTitle, ScrollRevealBox } from './common/ScrollRevealTitle'
+import { ScrollRevealTitle } from './common/ScrollRevealTitle'
 
 interface BreadcrumbProps {
   title: string
   parent?: string
-  current: string
+  current?: string
   onNavigateHome?: () => void
 }
 
 export const Breadcrumb: React.FC<BreadcrumbProps> = ({
   title,
-  parent = 'Home',
-  current,
-  onNavigateHome,
 }) => {
   return (
     <div
@@ -42,20 +39,6 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
           className="text-4xl sm:text-6xl lg:text-[80px] leading-[105%] font-barlow font-semibold text-[#04000B] dark:text-white capitalize mb-4 tracking-tight"
           durationMs={850}
         />
-
-        <ScrollRevealBox delay={150} yOffset={20}>
-          <div className="flex items-center justify-center space-x-2 text-[16px] sm:text-[17px] font-barlow font-semibold text-[#04000B] dark:text-white mt-4">
-            <button
-              onClick={onNavigateHome}
-              className="flex items-center gap-1.5 hover:text-[#C9F31D] transition-colors"
-            >
-              <span>⌂</span>
-              <span>{parent}</span>
-            </button>
-            <span className="text-xs opacity-60">❯</span>
-            <span className="text-[#666666] dark:text-gray-300 capitalize">{current}</span>
-          </div>
-        </ScrollRevealBox>
       </div>
     </div>
   )

@@ -133,7 +133,7 @@ export const InquiriesModal: React.FC<InquiriesModalProps> = ({ isOpen, onClose 
     const sample: InquiryItem = {
       name: 'Sample Client',
       email: 'client@example.com',
-      phone: '+91 9484520805',
+      phone: '+91 7567551327',
       project: 'Custom full-stack web application with responsive UI/UX and CRM integration.',
       timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
     }
@@ -356,7 +356,7 @@ export const InquiriesModal: React.FC<InquiriesModalProps> = ({ isOpen, onClose 
                       <td className="py-3.5 px-4 text-right whitespace-nowrap">
                         <div className="flex items-center justify-end gap-2">
                           <a
-                            href={`https://wa.me/919484520805?text=${encodeURIComponent(
+                            href={`https://wa.me/917567551327?text=${encodeURIComponent(
                               `Hi ${item.name}, thank you for contacting Bytebly regarding: ${item.project}`
                             )}`}
                             target="_blank"

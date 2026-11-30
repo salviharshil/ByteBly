@@ -1,21 +1,34 @@
 import React, { useState } from 'react'
 
+const SERVICES_LIST = [
+  'Web Development',
+  'Mobile App',
+  'UI/UX Design',
+  'E-Commerce',
+  'Custom Software',
+  'SEO & Growth',
+]
+
+interface ContactFormData {
+  name: string
+  email: string
+  phone: string
+  service?: string
+  project: string
+}
+
 export const ContactForm: React.FC = () => {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<ContactFormData>({
     name: '',
     email: '',
     phone: '',
+    service: 'Web Development',
     project: '',
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submittedData, setSubmittedData] = useState<{
-    name: string
-    email: string
-    phone: string
-    project: string
-  } | null>(null)
+  const [submittedData, setSubmittedData] = useState<ContactFormData | null>(null)
 
-  const buildWhatsAppUrl = (data = formData) => {
+  const buildWhatsAppUrl = (data: ContactFormData = formData) => {
     const lines = [
       '👋 Hello Bytebly Team,',
       '',
@@ -23,9 +36,10 @@ export const ContactForm: React.FC = () => {
       `• *Name:* ${data.name || 'Not provided'}`,
       `• *Email:* ${data.email || 'Not provided'}`,
       `• *Phone:* ${data.phone || 'Not provided'}`,
+      `• *Service:* ${data.service || 'Web Development'}`,
       `• *Project Details:* ${data.project || 'I would like to discuss a new digital solution.'}`,
     ]
-    return `https://wa.me/919484520805?text=${encodeURIComponent(lines.join('\n'))}`
+    return `https://wa.me/917567551327?text=${encodeURIComponent(lines.join('\n'))}`
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -41,7 +55,11 @@ export const ContactForm: React.FC = () => {
     setIsSubmitting(true)
 
     const submission = {
-      ...formData,
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      service: formData.service,
+      project: `[${formData.service}] ${formData.project.trim()}`,
       timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
     }
 
@@ -67,8 +85,9 @@ export const ContactForm: React.FC = () => {
           name: formData.name,
           email: formData.email,
           phone: formData.phone || 'Not provided',
-          message: formData.project,
-          subject: `New Bytebly Inquiry from ${formData.name}`,
+          service: formData.service,
+          message: submission.project,
+          subject: `New Bytebly Inquiry [${formData.service}] from ${formData.name}`,
           from_name: 'Bytebly Website Contact Form',
         }),
       })
@@ -87,7 +106,7 @@ export const ContactForm: React.FC = () => {
         sheetParams.append('Name', formData.name)
         sheetParams.append('Email', formData.email)
         sheetParams.append('Phone', formData.phone || 'N/A')
-        sheetParams.append('Project', formData.project)
+        sheetParams.append('Project', submission.project)
 
         await fetch(googleSheetUrl, {
           method: 'POST',
@@ -104,7 +123,7 @@ export const ContactForm: React.FC = () => {
 
     setSubmittedData(submission)
     setIsSubmitting(false)
-    setFormData({ name: '', email: '', phone: '', project: '' })
+    setFormData({ name: '', email: '', phone: '', service: 'Web Development', project: '' })
   }
 
   return (
@@ -115,15 +134,15 @@ export const ContactForm: React.FC = () => {
         <div className="p-8 sm:p-14 lg:p-20 rounded-[10px] bg-white dark:bg-[#1A1A1A] shadow-[0px_15px_60px_-10px_rgba(109,117,143,0.33)] border border-transparent dark:border-white/5">
           <div className="flex flex-wrap -mx-4">
             
-            {/* Left Column: Direct Contact Info */}
-            <div className="w-full lg:w-4/12 px-4 mb-12 lg:mb-0 lg:pr-8">
+            {/* Left Column: Direct Contact Info - order-2 on mobile, order-1 on desktop */}
+            <div className="w-full lg:w-4/12 px-4 order-2 lg:order-1 mt-12 lg:mt-0 pt-10 lg:pt-0 border-t border-gray-200 dark:border-white/10 lg:border-t-0 lg:pr-8">
               {/* Phone with gradient */}
               <div className="mb-10">
                 <a
-                  href="tel:+919484520805"
+                  href="tel:+917567551327"
                   className="text-2xl sm:text-3xl font-barlow font-semibold bg-gradient-to-r from-[#ADD40C] to-[#C9F31D] bg-clip-text text-transparent hover:opacity-80 transition-opacity"
                 >
-                  📞 +91 9484520805
+                  📞 +91 7567551327
                 </a>
               </div>
 
@@ -172,7 +191,7 @@ export const ContactForm: React.FC = () => {
                     in
                   </a>
                   <a
-                    href="https://wa.me/919484520805"
+                    href="https://wa.me/917567551327"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp"
@@ -211,8 +230,8 @@ export const ContactForm: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Column: Form */}
-            <div className="w-full lg:w-7/12 lg:ml-[8.33333%] px-4">
+            {/* Right Column: Form - order-1 on mobile, order-2 on desktop */}
+            <div className="w-full lg:w-7/12 lg:ml-[8.33333%] px-4 order-1 lg:order-2">
               <div>
                 {/* Pill badge */}
                 <div className="inline-block mb-4 py-2 px-7 rounded-[30px] border border-[#CCCCCC] dark:border-gray-600 bg-white/40 dark:bg-white/5">
@@ -263,12 +282,38 @@ export const ContactForm: React.FC = () => {
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Service Selection Chips */}
+                  <div className="pb-2">
+                    <label className="block text-xs sm:text-[13px] font-barlow font-bold uppercase tracking-wider text-[#666666] dark:text-gray-400 mb-3">
+                      I'M INTERESTED IN:
+                    </label>
+                    <div className="flex flex-wrap gap-2.5 sm:gap-3">
+                      {SERVICES_LIST.map((srv) => {
+                        const isSelected = formData.service === srv
+                        return (
+                          <button
+                            key={srv}
+                            type="button"
+                            onClick={() => setFormData({ ...formData, service: srv })}
+                            className={`text-sm sm:text-[15px] font-barlow py-2 px-4 sm:px-5 rounded-xl font-semibold transition-all cursor-pointer border ${
+                              isSelected
+                                ? 'bg-[#C9F31D] text-[#04000B] font-bold border-[#C9F31D] shadow-xs'
+                                : 'bg-white dark:bg-[#1A1A1A] text-[#04000B] dark:text-gray-200 border-gray-200 dark:border-white/10 hover:border-[#C9F31D]'
+                            }`}
+                          >
+                            {srv}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+
                   {/* Name field */}
                   <div className="border-b border-[#CCCCCC] dark:border-gray-700 pb-2">
                     <input
                       type="text"
                       required
-                      placeholder="Name *"
+                      placeholder="Full Name *"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full bg-transparent font-barlow text-base text-[#04000B] dark:text-white placeholder-[#212529BF] dark:placeholder-gray-400 focus:outline-none"

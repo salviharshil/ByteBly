@@ -31,20 +31,20 @@ export const Header: React.FC<HeaderProps> = ({
   }
 
   return (
-    <header className="relative w-full z-40 bg-transparent">
-      <div className="w-full py-4 lg:py-5">
-        <div className="items-center flex flex-wrap w-full justify-between max-w-[1140px] px-4 mx-auto">
+    <header className="sticky top-0 w-full z-40 bg-white/95 dark:bg-[#0E0F11]/95 backdrop-blur-md border-b border-black/5 dark:border-white/10 transition-colors duration-300 shadow-xs">
+      <div className="w-full py-3 sm:py-4 lg:py-5">
+        <div className="flex items-center justify-between w-full max-w-[1140px] px-4 mx-auto">
           {/* Logo */}
           <div className="cursor-pointer" onClick={() => handleNavClick('home')}>
             <img
               src={ASSETS.logoDark}
               alt="Bytebly"
-              className="h-[72px] sm:h-[80px] w-auto object-contain dark:hidden"
+              className="h-[52px] sm:h-[68px] lg:h-[80px] w-auto object-contain dark:hidden"
             />
             <img
               src={ASSETS.logoWhite}
               alt="Bytebly"
-              className="h-[72px] sm:h-[80px] w-auto object-contain hidden dark:block"
+              className="h-[52px] sm:h-[68px] lg:h-[80px] w-auto object-contain hidden dark:block"
             />
           </div>
 
@@ -69,21 +69,21 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Right Action: Button or Hamburger Drawer Trigger */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             {variant === 'with-button' ? (
               <button
                 onClick={() => onNavigate('contact')}
-                className="inline-flex items-center justify-center py-2.5 px-6 sm:py-3 sm:px-8 rounded-[10px] bg-[#C9F31D] text-[#04000B] font-barlow font-bold text-[14px] sm:text-[15px] hover:bg-[#ADD40C] transition-all transform active:scale-95 shadow-sm hover:shadow-md cursor-pointer"
+                className="hidden sm:inline-flex items-center justify-center py-2.5 px-6 sm:py-3 sm:px-8 rounded-[10px] bg-[#C9F31D] text-[#04000B] font-barlow font-bold text-[14px] sm:text-[15px] hover:bg-[#ADD40C] transition-all transform active:scale-95 shadow-sm hover:shadow-md cursor-pointer"
               >
                 Get in touch
               </button>
             ) : null}
 
-            {/* Hamburger Icon button */}
+            {/* Hamburger Icon button for Desktop Drawer */}
             <button
               onClick={onOpenDrawer}
               aria-label="Open Navigation Drawer"
-              className="p-2.5 flex flex-col justify-center items-end gap-1.5 cursor-pointer hover:opacity-80 transition-opacity"
+              className="hidden lg:flex p-2.5 flex-col justify-center items-end gap-1.5 cursor-pointer hover:opacity-80 transition-opacity"
             >
               <span className="h-[2px] w-6 bg-[#04000B] dark:bg-white rounded-full transition-all" />
               <span className="h-[2px] w-8 bg-[#04000B] dark:bg-white rounded-full transition-all" />
@@ -93,7 +93,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-2xl text-[#232323] dark:text-white"
+              className="lg:hidden p-2 text-2xl text-[#232323] dark:text-white flex items-center justify-center rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="Toggle Mobile Menu"
             >
               {mobileMenuOpen ? '✕' : '☰'}
@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden w-full bg-white dark:bg-[#0E0F11] border-b border-[#E7E7E7] px-6 py-4 shadow-lg animate-fadeIn">
+          <div className="lg:hidden w-full bg-white dark:bg-[#0E0F11] border-b border-[#E7E7E7] dark:border-[#222] px-6 py-4 shadow-lg animate-fadeIn max-h-[calc(100vh-80px)] overflow-y-auto">
             <div className="flex flex-col space-y-3">
               <button
                 onClick={() => handleNavClick('home')}

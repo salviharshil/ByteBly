@@ -13,7 +13,6 @@ interface TeamMember {
   highlights: string[]
   email: string
   linkedin?: string
-  github?: string
 }
 
 export const TeamSection: React.FC = () => {
@@ -28,7 +27,7 @@ export const TeamSection: React.FC = () => {
 
   const departments = [
     { title: 'CEO & Founder', subtitle: 'Head of department', memberIndex: 0 },
-    { title: 'COO', subtitle: 'Managing Director', memberIndex: 1 },
+    { title: 'COO & Full Stack Developer', subtitle: 'Operations & Engineering', memberIndex: 1 },
     { title: 'Software Developer', subtitle: 'App Department', memberIndex: 2 },
   ]
 
@@ -53,43 +52,44 @@ export const TeamSection: React.FC = () => {
         'Champions high-velocity engineering standards and customer-centric delivery practices.',
       ],
       email: 'support@bytebly.in',
-      linkedin: 'https://linkedin.com',
+      linkedin: 'https://www.linkedin.com/in/salvi-harshil-747668309/',
     },
     {
       name: 'Harsh Kotadiya',
-      role: 'COO',
-      department: 'Operations & Management',
+      role: 'COO & Full Stack Developer',
+      department: 'Operations & Fullstack Engineering',
       image: ASSETS.team.harshKotadiya,
-      experience: '2+ Years in Operations & Agile Delivery',
-      bio: 'Harsh oversees operational excellence and organizational workflow at Bytebly. He orchestrates cross-functional engineering, design, and product delivery teams to ensure every project launches on schedule, within scope, and exceeding client expectations.',
+      experience: '1+ Years in Operations & Fullstack Engineering',
+      bio: 'Harsh bridges strategic operational leadership with hands-on full-stack software development at Bytebly. He oversees agile workflow execution and cross-functional product delivery while actively architecting and developing scalable, end-to-end web applications across modern frontend and backend technologies.',
       skills: [
+        'Full Stack Web Development',
+        'React.js & Node.js',
+        'TypeScript & Modern APIs',
+        'Database Architecture (SQL & NoSQL)',
         'Operations Management',
-        'Agile & Sprint Execution',
-        'Workflow Optimization',
-        'Resource Planning',
-        'Quality Assurance & Delivery',
+        'Agile Sprint Execution',
       ],
       highlights: [
-        'Streamlined cross-functional project delivery workflows across design and engineering.',
-        'Orchestrates sprint cycles, resource management, and client communication channels.',
-        'Maintains zero-delay operational standards across concurrent client engagements.',
+        'Directs operational workflows while actively engineering high-performance, full-stack digital solutions.',
+        'Architects resilient frontend interfaces, clean REST APIs, and optimized database architectures.',
+        'Orchestrates agile sprint cycles, cross-functional engineering teams, and zero-delay delivery standards.',
       ],
       email: 'support@bytebly.in',
-      linkedin: 'https://linkedin.com',
+      linkedin: 'https://www.linkedin.com/in/harsh-kotadiya-867b00375/',
     },
     // {
     //   name: 'Harsh Shrivas',
-    //   role: 'Full stack - MERN Developer',
-    //   department: 'Fullstack Engineering',
+    //   role: 'Backend Developer',
+    //   department: 'Backend Engineering',
     //   image: ASSETS.team.harshSrivas,
-    //   experience: '1+ Years in MERN Developer',
+    //   experience: '2+ Years in Backend Systems & Cloud Architecture',
     //   bio: 'Harsh builds robust, secure, and highly scalable server-side systems. He specializes in designing clean REST and GraphQL APIs, resilient microservice architectures, and database performance tuning that keeps Bytebly applications reliable under heavy load.',
     //   skills: [
     //     'Node.js & Express',
-    //     'Nextjs & Reactjs',
+    //     'Python & Django',
     //     'PostgreSQL & MongoDB',
     //     'RESTful & GraphQL APIs',
-    //     'Git & Github',
+    //     'Docker & CI/CD Pipelines',
     //   ],
     //   highlights: [
     //     'Architected high-throughput backend services maintaining 99.9% uptime guarantees.',
@@ -97,15 +97,14 @@ export const TeamSection: React.FC = () => {
     //     'Implemented secure JWT authentication, rate limiting, and robust data encryption.',
     //   ],
     //   email: 'support@bytebly.in',
-    //   linkedin: 'https://linkedin.com',
-    //   github: 'https://github.com',
+    //   linkedin: 'https://www.linkedin.com/in/harsh-shrivas-b0668b214/',
     // },
     {
       name: 'Prince Kotadiya',
       role: 'Fullstack Developer',
       department: 'Fullstack Engineering',
       image: ASSETS.team.princeKotadiya,
-      experience: '1+ Years in Fullstack Web & Cloud Engineering',
+      experience: '1+ Years in Fullstack Engineering',
       bio: 'Prince architects end-to-end web applications, bridging intuitive frontend interfaces with scalable backend architectures. He specializes in building comprehensive digital solutions with React, Node.js, TypeScript, and modern databases—delivering high-performance, secure, and responsive products from concept to production.',
       skills: [
         'React.js & Next.js',
@@ -121,8 +120,7 @@ export const TeamSection: React.FC = () => {
         'Implemented robust database schemas, secure authentication flows, and automated deployment pipelines.',
       ],
       email: 'support@bytebly.in',
-      linkedin: 'https://linkedin.com',
-      github: 'https://github.com',
+      linkedin: 'https://www.linkedin.com/in/prince-kotadiya-50a791451/',
     },
   ]
 
@@ -222,8 +220,8 @@ export const TeamSection: React.FC = () => {
 
         {/* Content Grid */}
         <div className="flex flex-wrap -mx-4 items-start">
-          {/* Left Column: Department List */}
-          <div className="w-full lg:w-4/12 px-4 mb-10 lg:mb-0 lg:pr-8">
+          {/* Left Column: Department List - Hidden on mobile view only */}
+          <div className="hidden lg:block w-full lg:w-4/12 px-4 mb-10 lg:mb-0 lg:pr-8">
             <div className="flex flex-col space-y-5">
               {departments.map((dept, index) => {
                 const isHighlighted =
@@ -493,16 +491,6 @@ export const TeamSection: React.FC = () => {
                         className="px-3.5 py-2 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-[#0077b5] hover:text-white text-gray-700 dark:text-gray-300 text-sm font-barlow font-medium transition-colors"
                       >
                         LinkedIn
-                      </a>
-                    )}
-                    {selectedMember.github && (
-                      <a
-                        href={selectedMember.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-3.5 py-2 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-[#333] hover:text-white text-gray-700 dark:text-gray-300 text-sm font-barlow font-medium transition-colors"
-                      >
-                        GitHub
                       </a>
                     )}
                   </div>

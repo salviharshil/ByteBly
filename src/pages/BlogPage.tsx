@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useRef, useEffect } from 'react'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { BLOGS_DATA, BlogPost } from '../data/blogsData'
 import { ScrollRevealTitle, ScrollRevealBox } from '../components/common/ScrollRevealTitle'
@@ -37,6 +37,22 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, initialCategory 
     }
   }, [initialCategory])
 
+  const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false)
+  const categoryDropdownRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        categoryDropdownRef.current &&
+        !categoryDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsCategoryDropdownOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
   const categories = [
     'All',
     'Meta Ads',
@@ -47,6 +63,11 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, initialCategory 
     'UI/UX Design',
     'E-Commerce',
   ]
+
+  const getCategoryCount = (cat: string) => {
+    if (cat === 'All') return BLOGS_DATA.length
+    return BLOGS_DATA.filter((p) => p.category === cat).length
+  }
 
   const filteredPosts = useMemo(() => {
     return BLOGS_DATA.filter((post) => {
@@ -121,9 +142,9 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, initialCategory 
           </ScrollRevealBox>
         </div>
 
-        {/* Featured Post Spotlight (shown when not searching) */}
+        {/* Featured Post Spotlight (shown when not searching, hidden on mobile) */}
         {!searchQuery && selectedCategory === 'All' && featuredPost && (
-          <ScrollRevealBox delay={260} yOffset={35}>
+          <ScrollRevealBox delay={260} yOffset={35} className="hidden sm:block">
             <div
               onClick={() => setActivePost(featuredPost)}
               className="mb-16 p-6 sm:p-10 rounded-[28px] bg-white dark:bg-[#16171B] border border-[#E7E7E7] dark:border-white/10 shadow-xl cursor-pointer group hover:border-[#C9F31D] transition-all transform hover:-translate-y-1"
@@ -175,9 +196,9 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, initialCategory 
           </ScrollRevealBox>
         )}
 
-        {/* Category Filter Pills */}
+        {/* Category Filter Pills (Desktop & Tablet) */}
         <ScrollRevealBox delay={280} yOffset={20}>
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-10">
+          <div className="hidden sm:flex flex-wrap items-center gap-2.5 sm:gap-3 mb-10">
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat
               return (
@@ -196,6 +217,65 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, initialCategory 
             })}
           </div>
         </ScrollRevealBox>
+
+        {/* Mobile View: Category Dropdown */}
+        <div className="block sm:hidden mb-6" ref={categoryDropdownRef}>
+          {/* Category Dropdown Selector */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setIsCategoryDropdownOpen((prev) => !prev)}
+              className="w-full h-12 px-4 rounded-2xl border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-[#1A1A1A] font-barlow text-sm text-[#04000B] dark:text-white flex items-center justify-between shadow-sm active:scale-[0.99] transition-all"
+            >
+              <div className="flex items-center gap-2 truncate">
+                <span className="text-xs uppercase font-bold text-[#888888]">Category:</span>
+                <span className="font-bold text-[#04000B] dark:text-white truncate">
+                  {selectedCategory}
+                </span>
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#C9F31D] text-[#04000B] font-bold">
+                  {getCategoryCount(selectedCategory)}
+                </span>
+              </div>
+              <span className={`text-xs text-gray-400 transition-transform duration-200 ${isCategoryDropdownOpen ? 'rotate-180' : ''}`}>
+                ▼
+              </span>
+            </button>
+
+            {isCategoryDropdownOpen && (
+              <div className="absolute left-0 right-0 top-full mt-2 p-2.5 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-[#E5E7EB] dark:border-white/10 shadow-2xl z-40 max-h-72 overflow-y-auto space-y-1">
+                <div className="px-2 py-1.5 text-[11px] uppercase tracking-wider font-barlow font-bold text-gray-400">
+                  Select Category
+                </div>
+                {categories.map((cat) => {
+                  const isCatSelected = selectedCategory === cat
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory(cat)
+                        setIsCategoryDropdownOpen(false)
+                      }}
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-barlow font-semibold transition-all ${
+                        isCatSelected
+                          ? 'bg-[#C9F31D] text-[#04000B] font-bold shadow-sm'
+                          : 'text-[#04000B] dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        {isCatSelected && <span className="text-xs">✓</span>}
+                        <span>{cat}</span>
+                      </span>
+                      <span className={`text-xs font-barlow ${isCatSelected ? 'text-[#04000B]/80 font-bold' : 'text-gray-400'}`}>
+                        {getCategoryCount(cat)}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+        </div>
 
         {/* Results Counter */}
         <div className="flex items-center justify-between mb-8 text-sm font-barlow text-gray-500 dark:text-gray-400">
@@ -250,8 +330,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, initialCategory 
                   </div>
 
                   {/* Content Area */}
-                  <div className="p-6 sm:p-7">
-                    <div className="flex items-center flex-wrap gap-y-1 gap-x-3 mb-3.5 text-[13px] sm:text-[14px] font-barlow font-medium text-[#666666] dark:text-gray-400">
+                  <div className="p-5 sm:p-7">
+                    <div className="flex items-center flex-wrap gap-y-1 gap-x-3 mb-3 sm:mb-3.5 text-[13px] sm:text-[14px] font-barlow font-medium text-[#666666] dark:text-gray-400">
                       <span className="flex items-center gap-1.5 text-[#04000B] dark:text-gray-300 font-semibold">
                         <svg className="w-3.5 h-3.5 text-[#88A60A] dark:text-[#C9F31D]" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
@@ -262,18 +342,19 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, initialCategory 
                       <span>{post.readTime}</span>
                     </div>
 
-                    <h3 className="text-xl sm:text-[22px] leading-[130%] font-barlow font-semibold text-[#04000B] dark:text-white mb-3 group-hover:text-[#88A60A] dark:group-hover:text-[#C9F31D] transition-colors">
+                    <h3 className="text-xl sm:text-[22px] leading-[130%] font-barlow font-semibold text-[#04000B] dark:text-white mb-0 sm:mb-3 group-hover:text-[#88A60A] dark:group-hover:text-[#C9F31D] transition-colors">
                       {post.title}
                     </h3>
 
-                    <p className="text-[14px] sm:text-[15px] leading-[160%] font-barlow text-[#666666] dark:text-gray-400 mb-4">
+                    {/* Excerpt - Hidden on mobile view only */}
+                    <p className="hidden sm:block text-[14px] sm:text-[15px] leading-[160%] font-barlow text-[#666666] dark:text-gray-400 mb-4">
                       {post.excerpt}
                     </p>
                   </div>
                 </div>
 
-                {/* Footer Action */}
-                <div className="px-6 sm:px-7 pb-6 pt-3 border-t border-[#F2F3EF] dark:border-white/5 flex items-center justify-between">
+                {/* Footer Action - Hidden on mobile view only */}
+                <div className="hidden sm:flex px-6 sm:px-7 pb-6 pt-3 border-t border-[#F2F3EF] dark:border-white/5 items-center justify-between">
                   <span className="text-[14px] sm:text-[15px] font-barlow font-bold text-[#04000B] dark:text-white group-hover:text-[#88A60A] dark:group-hover:text-[#C9F31D] transition-colors">
                     Read Full Story
                   </span>

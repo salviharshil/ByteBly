@@ -49,6 +49,23 @@ export const PartnerSection: React.FC<PartnerSectionProps> = ({ onNavigate }) =>
 
           {/* Left Column: Partner Team Photo */}
           <div className="w-full lg:w-5/12 px-4 mb-14 lg:mb-0 relative z-0">
+            {/* Mobile Clients Badge & Title: placed on upper side of the photo in mobile view only */}
+            <div className="lg:hidden mb-8 max-w-md mx-auto">
+              <ScrollRevealBox delay={50} yOffset={20}>
+                <div className="inline-flex items-center gap-2 mb-4 py-1.5 px-4 rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/5">
+                  <span className="w-2 h-2 rounded-full bg-[#C9F31D] animate-pulse" />
+                  <span className="text-[12px] sm:text-[13px] uppercase font-barlow font-bold tracking-widest text-[#04000B] dark:text-white">
+                    OUR CLIENTS • BYTEBLY ECOSYSTEM
+                  </span>
+                </div>
+              </ScrollRevealBox>
+
+              <ScrollRevealTitle
+                lines={['Our Trusted Clients.']}
+                className="text-3xl sm:text-5xl lg:text-[54px] leading-[108%] font-barlow font-bold text-[#04000B] dark:text-white mb-6 tracking-tight"
+              />
+            </div>
+
             <ScrollRevealBox yOffset={50}>
               <div className="relative group max-w-md mx-auto lg:max-w-none">
                 {/* Photo Frame */}
@@ -82,21 +99,24 @@ export const PartnerSection: React.FC<PartnerSectionProps> = ({ onNavigate }) =>
           {/* Right Column: Partners Info & 3 Overlapping Cards */}
           <div className="w-full lg:w-7/12 px-4 lg:pl-12">
             <div>
-              {/* Badge */}
-              <ScrollRevealBox delay={50} yOffset={20}>
-                <div className="inline-flex items-center gap-2 mb-4 py-1.5 px-4 rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/5">
-                  <span className="w-2 h-2 rounded-full bg-[#C9F31D] animate-pulse" />
-                  <span className="text-[12px] sm:text-[13px] uppercase font-barlow font-bold tracking-widest text-[#04000B] dark:text-white">
-                    OUR CLIENTS • BYTEBLY ECOSYSTEM
-                  </span>
-                </div>
-              </ScrollRevealBox>
+              {/* Desktop Badge & Title (hidden on mobile, shown on lg+) */}
+              <div className="hidden lg:block">
+                {/* Badge */}
+                <ScrollRevealBox delay={50} yOffset={20}>
+                  <div className="inline-flex items-center gap-2 mb-4 py-1.5 px-4 rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/5">
+                    <span className="w-2 h-2 rounded-full bg-[#C9F31D] animate-pulse" />
+                    <span className="text-[12px] sm:text-[13px] uppercase font-barlow font-bold tracking-widest text-[#04000B] dark:text-white">
+                      OUR CLIENTS • BYTEBLY ECOSYSTEM
+                    </span>
+                  </div>
+                </ScrollRevealBox>
 
-              {/* Title with letter pop-up animation */}
-              <ScrollRevealTitle
-                lines={['Our Trusted Clients.']}
-                className="text-3xl sm:text-5xl lg:text-[54px] leading-[108%] font-barlow font-bold text-[#04000B] dark:text-white mb-6 tracking-tight"
-              />
+                {/* Title with letter pop-up animation */}
+                <ScrollRevealTitle
+                  lines={['Our Trusted Clients.']}
+                  className="text-3xl sm:text-5xl lg:text-[54px] leading-[108%] font-barlow font-bold text-[#04000B] dark:text-white mb-6 tracking-tight"
+                />
+              </div>
 
               {/* Authentic Bytebly Description */}
               <ScrollRevealBox delay={100} yOffset={30}>
@@ -106,7 +126,7 @@ export const PartnerSection: React.FC<PartnerSectionProps> = ({ onNavigate }) =>
               </ScrollRevealBox>
 
               {/* 3 Horizontal Overlapping Partner Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 lg:-ml-20 xl:-ml-28 relative z-10">
+              <div className="grid grid-cols-3 gap-2 sm:gap-5 lg:-ml-20 xl:-ml-28 relative z-10">
                 {partners.map((item, idx) => {
                   const isHovered = hoveredPartner === idx
 
@@ -122,16 +142,16 @@ export const PartnerSection: React.FC<PartnerSectionProps> = ({ onNavigate }) =>
                         }}
                         onMouseEnter={() => setHoveredPartner(idx)}
                         onMouseLeave={() => setHoveredPartner(null)}
-                        className={`p-6 sm:p-7 rounded-[22px] cursor-pointer min-h-[220px] sm:min-h-[235px] flex flex-col justify-between transition-all duration-300 ease-out border ${
+                        className={`p-3 sm:p-7 rounded-[16px] sm:rounded-[22px] cursor-pointer min-h-[170px] sm:min-h-[235px] flex flex-col justify-between transition-all duration-300 ease-out border ${
                           isHovered
                             ? 'bg-[#C9F31D] text-[#04000B] border-[#C9F31D] shadow-[0_20px_45px_rgba(201,243,29,0.38)] -translate-y-2 scale-[1.02]'
                             : 'bg-[#EFF2E4] dark:bg-[#16171B] border-black/5 dark:border-white/10 text-[#04000B] dark:text-white shadow-sm hover:bg-[#C9F31D] hover:text-[#04000B] hover:border-[#C9F31D] hover:shadow-[0_20px_45px_rgba(201,243,29,0.38)] hover:-translate-y-2'
                         } group`}
                       >
                         {/* Top Row: Category & Arrow */}
-                        <div className="w-full flex items-center justify-between">
+                        <div className="w-full flex items-start sm:items-center justify-between gap-1">
                           <span
-                            className={`text-[11px] sm:text-[12px] font-barlow font-bold uppercase tracking-wider transition-colors duration-300 ${
+                            className={`text-[8.5px] xs:text-[9.5px] sm:text-[12px] font-barlow font-bold uppercase tracking-tight sm:tracking-wider leading-[115%] transition-colors duration-300 ${
                               isHovered
                                 ? 'text-[#04000B]'
                                 : 'text-[#04000B] dark:text-white group-hover:text-[#04000B]'
@@ -145,20 +165,20 @@ export const PartnerSection: React.FC<PartnerSectionProps> = ({ onNavigate }) =>
                               window.open(item.url, '_blank', 'noopener,noreferrer')
                             }}
                             title="Visit Website"
-                            className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
+                            className={`w-5 h-5 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
                               isHovered
                                 ? 'bg-[#04000B]/10 text-[#04000B] rotate-45 scale-110'
                                 : 'text-gray-400 group-hover:bg-[#04000B]/10 group-hover:text-[#04000B] group-hover:rotate-45 group-hover:scale-110'
                             }`}
                           >
-                            <ArrowUpRight className="w-4 h-4" />
+                            <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4" />
                           </div>
                         </div>
 
                         {/* Middle: Brand Logo */}
-                        <div className="h-12 my-3 flex items-center">
+                        <div className="h-9 sm:h-12 my-2 sm:my-3 flex items-center">
                           <div
-                            className={`h-11 px-3.5 rounded-xl flex items-center justify-center transition-all duration-300 ${
+                            className={`h-8 sm:h-11 px-2 sm:px-3.5 rounded-lg sm:rounded-xl flex items-center justify-center transition-all duration-300 ${
                               isHovered
                                 ? 'bg-white shadow-sm'
                                 : 'bg-white/85 dark:bg-white/95 group-hover:bg-white group-hover:shadow-sm'
@@ -167,15 +187,15 @@ export const PartnerSection: React.FC<PartnerSectionProps> = ({ onNavigate }) =>
                             <img
                               src={item.logo}
                               alt={item.name}
-                              className="max-h-8 sm:max-h-9 max-w-[125px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                              className="max-h-5 sm:max-h-9 max-w-[65px] sm:max-w-[125px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
                             />
                           </div>
                         </div>
 
                         {/* Bottom: Pill Badge */}
-                        <div className="pt-1">
+                        <div className="pt-0.5 sm:pt-1">
                           <span
-                            className={`inline-block py-1.5 px-4 rounded-full font-barlow font-bold text-xs sm:text-[13px] shadow-sm transition-all duration-300 ${
+                            className={`inline-flex items-center justify-center text-center max-w-full py-1 sm:py-1.5 px-2 sm:px-4 rounded-xl sm:rounded-full font-barlow font-bold text-[9.5px] sm:text-[13px] leading-tight shadow-sm transition-all duration-300 ${
                               isHovered
                                 ? 'bg-[#04000B] text-[#C9F31D] shadow-md scale-105'
                                 : 'bg-[#C9F31D] text-[#04000B] group-hover:bg-[#04000B] group-hover:text-[#C9F31D] group-hover:scale-105'

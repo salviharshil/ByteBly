@@ -77,6 +77,23 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
             
             {/* Left: Revenue Growth Graph */}
             <div className="w-full lg:w-5/12 px-4 mb-14 lg:mb-0 relative z-0">
+              {/* Mobile Badge & Title (placed above image/graph in mobile view only) */}
+              <div className="lg:hidden mb-8 max-w-md mx-auto">
+                <ScrollRevealBox delay={50} yOffset={20}>
+                  <div className="inline-block mb-5 py-2 px-7 rounded-[30px] border border-[#CCCCCC] dark:border-gray-600 bg-white/40 dark:bg-white/5">
+                    <span className="text-[16px] sm:text-[18px] leading-[120%] uppercase font-barlow font-bold text-[#04000B] dark:text-white">
+                      Why Bytebly
+                    </span>
+                  </div>
+                </ScrollRevealBox>
+
+                <ScrollRevealTitle
+                  lines={['Unlock Revenue', 'Growth']}
+                  className="text-3xl sm:text-5xl lg:text-[60px] leading-[115%] font-barlow font-semibold text-[#04000B] dark:text-white mb-8 tracking-tight"
+                  staggerDelayMs={120}
+                />
+              </div>
+
               <ScrollRevealBox yOffset={50}>
                 <RevenueGrowthGraph />
               </ScrollRevealBox>
@@ -84,21 +101,24 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
 
             {/* Right: Accordion & Awards */}
             <div className="w-full lg:w-7/12 px-4 lg:pl-16">
-              {/* Badge */}
-              <ScrollRevealBox delay={50} yOffset={20}>
-                <div className="inline-block mb-5 py-2 px-7 rounded-[30px] border border-[#CCCCCC] dark:border-gray-600 bg-white/40 dark:bg-white/5">
-                  <span className="text-[16px] sm:text-[18px] leading-[120%] uppercase font-barlow font-bold text-[#04000B] dark:text-white">
-                    Why Bytebly
-                  </span>
-                </div>
-              </ScrollRevealBox>
+              {/* Desktop Badge & Title (hidden on mobile, shown on lg+) */}
+              <div className="hidden lg:block">
+                {/* Badge */}
+                <ScrollRevealBox delay={50} yOffset={20}>
+                  <div className="inline-block mb-5 py-2 px-7 rounded-[30px] border border-[#CCCCCC] dark:border-gray-600 bg-white/40 dark:bg-white/5">
+                    <span className="text-[16px] sm:text-[18px] leading-[120%] uppercase font-barlow font-bold text-[#04000B] dark:text-white">
+                      Why Bytebly
+                    </span>
+                  </div>
+                </ScrollRevealBox>
 
-              {/* Title with Masked Pop-up Animation */}
-              <ScrollRevealTitle
-                lines={['Unlock Revenue', 'Growth']}
-                className="text-3xl sm:text-5xl lg:text-[60px] leading-[115%] font-barlow font-semibold text-[#04000B] dark:text-white mb-8 tracking-tight"
-                staggerDelayMs={120}
-              />
+                {/* Title with Masked Pop-up Animation */}
+                <ScrollRevealTitle
+                  lines={['Unlock Revenue', 'Growth']}
+                  className="text-3xl sm:text-5xl lg:text-[60px] leading-[115%] font-barlow font-semibold text-[#04000B] dark:text-white mb-8 tracking-tight"
+                  staggerDelayMs={120}
+                />
+              </div>
 
               {/* Accordion list */}
               <ScrollRevealBox delay={200} yOffset={30}>
@@ -136,7 +156,7 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
               </ScrollRevealBox>
 
               {/* 3 Award Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:-ml-12 relative z-10">
+              <div className="grid grid-cols-3 gap-2 sm:gap-5 lg:-ml-12 relative z-10">
                 {awards.map((award, idx) => {
                   const isHovered = hoveredAward === idx
 
@@ -145,14 +165,14 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
                       <div
                         onMouseEnter={() => setHoveredAward(idx)}
                         onMouseLeave={() => setHoveredAward(null)}
-                        className={`group p-6 sm:p-8 rounded-[22px] cursor-pointer transition-all duration-300 ease-out border h-full flex flex-col justify-between ${
+                        className={`group p-3 sm:p-8 rounded-[16px] sm:rounded-[22px] cursor-pointer transition-all duration-300 ease-out border h-full min-h-[120px] sm:min-h-0 flex flex-col justify-between ${
                           isHovered
                             ? 'bg-[#C9F31D] text-[#04000B] border-[#C9F31D] shadow-[0_20px_45px_rgba(201,243,29,0.38)] -translate-y-2 scale-[1.02]'
                             : 'bg-white dark:bg-[#1A1A1A] border-gray-100 dark:border-gray-800 text-[#04000B] dark:text-white shadow-[0px_2px_60px_rgba(0,0,0,0.08)] hover:bg-[#C9F31D] hover:text-[#04000B] hover:border-[#C9F31D] hover:shadow-[0_20px_45px_rgba(201,243,29,0.38)] hover:-translate-y-2'
                         }`}
                       >
                         <div
-                          className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl transition-all duration-300 ${
+                          className={`w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center mb-2.5 sm:mb-4 text-lg sm:text-2xl transition-all duration-300 ${
                             isHovered
                               ? 'bg-[#04000B] text-[#C9F31D] shadow-md scale-110'
                               : 'bg-[#F2F3EF] dark:bg-white/5 text-[#C9F31D] group-hover:bg-[#04000B] group-hover:text-[#C9F31D] group-hover:scale-110'
@@ -163,7 +183,7 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
                           </span>
                         </div>
                         <h4
-                          className={`text-[18px] sm:text-[20px] font-barlow font-bold transition-colors duration-300 ${
+                          className={`text-[12px] sm:text-[20px] leading-[120%] sm:leading-[125%] font-barlow font-bold transition-colors duration-300 ${
                             isHovered
                               ? 'text-[#04000B]'
                               : 'text-[#04000B] dark:text-white group-hover:text-[#04000B]'
@@ -212,8 +232,8 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
             </ScrollRevealBox>
           </div>
 
-          {/* 4 Process Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          {/* 4 Process Cards - 2x2 matrix on mobile, 4 in a row on desktop */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 relative">
             {processSteps.map((step, idx) => {
               const isHovered = hoveredStep === idx
 
@@ -223,7 +243,7 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
                     <div
                       onMouseEnter={() => setHoveredStep(idx)}
                       onMouseLeave={() => setHoveredStep(null)}
-                      className={`group h-full p-8 sm:p-9 rounded-[28px] flex flex-col justify-between items-center text-center cursor-pointer transition-all duration-300 ease-out border relative overflow-hidden ${
+                      className={`group h-full py-5 px-3.5 sm:p-9 rounded-[20px] sm:rounded-[28px] flex flex-col justify-between items-center text-center cursor-pointer transition-all duration-300 ease-out border relative overflow-hidden ${
                         isHovered
                           ? 'bg-[#C9F31D] text-[#04000B] border-[#C9F31D] shadow-[0_20px_45px_rgba(201,243,29,0.38)] -translate-y-2.5 scale-[1.02]'
                           : 'bg-white dark:bg-[#1A1A1A] border-[#E5E7EB] dark:border-white/10 text-[#04000B] dark:text-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:bg-[#C9F31D] hover:text-[#04000B] hover:border-[#C9F31D] hover:shadow-[0_20px_45px_rgba(201,243,29,0.38)] hover:-translate-y-2.5'
@@ -231,7 +251,7 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
                     >
                       {/* Faint Watermark Step Number */}
                       <span
-                        className={`absolute top-4 right-6 text-5xl font-barlow font-bold pointer-events-none select-none transition-colors duration-300 ${
+                        className={`absolute top-2 sm:top-4 right-3 sm:right-6 text-3xl sm:text-5xl font-barlow font-bold pointer-events-none select-none transition-colors duration-300 ${
                           isHovered
                             ? 'text-[#04000B]/15'
                             : 'text-[#04000B]/[0.05] dark:text-white/[0.05] group-hover:text-[#04000B]/15'
@@ -241,9 +261,9 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
                       </span>
 
                       {/* Step Pill Badge */}
-                      <div className="mb-6">
+                      <div className="mb-3 sm:mb-6">
                         <span
-                          className={`px-3.5 py-1 rounded-full text-xs font-barlow font-bold uppercase tracking-wider transition-all duration-300 shadow-sm ${
+                          className={`px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-barlow font-bold uppercase tracking-wider transition-all duration-300 shadow-sm ${
                             isHovered
                               ? 'bg-[#04000B] text-[#C9F31D] shadow-md scale-105'
                               : 'bg-[#F2F3EF] dark:bg-white/10 text-[#04000B] dark:text-white group-hover:bg-[#04000B] group-hover:text-[#C9F31D] group-hover:scale-105'
@@ -255,7 +275,7 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
 
                       {/* Icon Container with dark squircle & lime icon */}
                       <div
-                        className={`w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 transition-all duration-300 ${
+                        className={`w-14 h-14 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-6 transition-all duration-300 ${
                           isHovered
                             ? 'bg-[#04000B] border-[#04000B] shadow-[0_12px_28px_rgba(0,0,0,0.35)] scale-110'
                             : 'bg-[#F2F3EF] dark:bg-white/5 border border-black/5 dark:border-white/10 group-hover:bg-[#04000B] group-hover:border-[#04000B] group-hover:shadow-[0_12px_28px_rgba(0,0,0,0.35)] group-hover:scale-110'
@@ -264,7 +284,7 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
                         <img
                           src={step.icon}
                           alt={step.title}
-                          className={`h-10 w-auto object-contain transition-all duration-300 process-icon-highlight ${
+                          className={`h-7 sm:h-10 w-auto object-contain transition-all duration-300 process-icon-highlight ${
                             isHovered
                               ? 'is-highlighted scale-105'
                               : 'dark:invert group-hover:scale-105'
@@ -274,7 +294,7 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
 
                       {/* Title & Subtitle */}
                       <h3
-                        className={`text-[22px] font-barlow font-bold mb-1 tracking-tight transition-colors duration-300 ${
+                        className={`text-[16px] sm:text-[22px] font-barlow font-bold mb-0.5 sm:mb-1 tracking-tight transition-colors duration-300 ${
                           isHovered
                             ? 'text-[#04000B]'
                             : 'text-[#04000B] dark:text-white group-hover:text-[#04000B]'
@@ -283,7 +303,7 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
                         {step.title}
                       </h3>
                       <span
-                        className={`text-xs font-barlow font-semibold uppercase tracking-wider mb-4 block transition-colors duration-300 ${
+                        className={`text-[10px] sm:text-xs font-barlow font-semibold uppercase tracking-wider mb-0 sm:mb-4 block transition-colors duration-300 ${
                           isHovered
                             ? 'text-[#04000B]/75'
                             : 'text-[#888888] dark:text-gray-400 group-hover:text-[#04000B]/75'
@@ -292,9 +312,9 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
                         {step.subtitle}
                       </span>
 
-                      {/* Description */}
+                      {/* Description - Hidden in mobile view only */}
                       <p
-                        className={`text-[14px] sm:text-[15px] leading-[170%] font-barlow flex-1 transition-colors duration-300 ${
+                        className={`hidden sm:block text-[14px] sm:text-[15px] leading-[170%] font-barlow flex-1 transition-colors duration-300 ${
                           isHovered
                             ? 'text-[#04000B]/85 font-medium'
                             : 'text-[#666666] dark:text-gray-400 group-hover:text-[#04000B]/85 group-hover:font-medium'
@@ -303,9 +323,9 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
                         {step.desc}
                       </p>
 
-                      {/* Bottom accent line */}
+                      {/* Bottom accent line - Hidden in mobile view only */}
                       <div
-                        className={`h-1 rounded-full transition-all duration-300 mt-6 ${
+                        className={`hidden sm:block h-1 rounded-full transition-all duration-300 mt-6 ${
                           isHovered
                             ? 'w-16 bg-[#04000B]'
                             : 'w-0 bg-[#C9F31D] group-hover:w-16 group-hover:bg-[#04000B]'
@@ -360,10 +380,10 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
                         Phone
                       </div>
                       <a
-                        href="tel:+919484520805"
+                        href="tel:+917567551327"
                         className="text-[16px] font-barlow text-[#04000B] dark:text-gray-300 hover:text-[#C9F31D] transition-colors"
                       >
-                        +91 9484520805
+                        +91 7567551327
                       </a>
                     </div>
                   </div>
@@ -402,8 +422,8 @@ export const WhyDixorSection: React.FC<WhyDixorSectionProps> = ({ onContact }) =
             </div>
           </div>
 
-          {/* Right Column: CTA Visual Photo */}
-          <div className="w-full lg:w-5/12 h-[350px] lg:h-[520px] relative overflow-hidden">
+          {/* Right Column: CTA Visual Photo (hidden on mobile, shown on desktop lg+) */}
+          <div className="hidden lg:block w-full lg:w-5/12 h-[350px] lg:h-[520px] relative overflow-hidden">
             <ScrollRevealBox delay={150} yOffset={40} className="w-full h-full">
               <img
                 src={ASSETS.ctaBannerBg}

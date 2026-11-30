@@ -93,6 +93,32 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
           
           {/* Left: About Photo / Sphere Showcase with Automatic Animations */}
           <div className="w-full lg:w-5/12 px-4 mb-14 lg:mb-0 relative z-0">
+            {/* Mobile Agency Tag & Heading: placed above the image in mobile view only */}
+            <div className="lg:hidden mb-8 max-w-md mx-auto">
+              {/* Agency Tag & Icon Header */}
+              <div className="flex items-center gap-3 mb-3">
+                <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/5">
+                  <span className="w-2 h-2 rounded-full bg-[#C9F31D] animate-pulse" />
+                  <span className="text-[12px] sm:text-[13px] uppercase font-barlow font-bold tracking-widest text-[#04000B] dark:text-white">
+                    Bytebly Agency • Build • Scale • Grow
+                  </span>
+                </div>
+              </div>
+
+              {/* Badge Icon & Heading with Letter Pop-up Animation */}
+              <div className="flex items-start gap-4 sm:gap-6 mb-5">
+                <img
+                  src={ASSETS.agencyBadgeIcon}
+                  alt="Bytebly Badge"
+                  className="w-14 sm:w-16 lg:w-20 h-auto object-contain shrink-0 filter dark:invert mt-1"
+                />
+                <ScrollRevealTitle
+                  lines={['BEST CREATIVE &', 'DIGITAL AGENCY']}
+                  className="text-3xl sm:text-5xl lg:text-[52px] leading-[106%] uppercase font-barlow font-bold text-[#04000B] dark:text-white tracking-tight"
+                />
+              </div>
+            </div>
+
             <div className="relative group max-w-md mx-auto lg:max-w-none">
               
               {/* OUTSIDE ANIMATION 1: Ambient Pulsing Aura Glow */}
@@ -149,27 +175,30 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
           {/* Right: Agency Details & 3 Overlapping Interactive Cards */}
           <div className="w-full lg:w-7/12 px-4 lg:pl-12">
             <div>
-              {/* Agency Tag & Icon Header */}
-              <div className="flex items-center gap-3 mb-3">
-                <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/5">
-                  <span className="w-2 h-2 rounded-full bg-[#C9F31D] animate-pulse" />
-                  <span className="text-[12px] sm:text-[13px] uppercase font-barlow font-bold tracking-widest text-[#04000B] dark:text-white">
-                    Bytebly Agency • Build • Scale • Grow
-                  </span>
+              {/* Desktop Agency Tag & Heading (hidden on mobile, shown on lg+) */}
+              <div className="hidden lg:block">
+                {/* Agency Tag & Icon Header */}
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/5">
+                    <span className="w-2 h-2 rounded-full bg-[#C9F31D] animate-pulse" />
+                    <span className="text-[12px] sm:text-[13px] uppercase font-barlow font-bold tracking-widest text-[#04000B] dark:text-white">
+                      Bytebly Agency • Build • Scale • Grow
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              {/* Badge Icon & Heading with Letter Pop-up Animation */}
-              <div className="flex items-start gap-4 sm:gap-6 mb-5">
-                <img
-                  src={ASSETS.agencyBadgeIcon}
-                  alt="Bytebly Badge"
-                  className="w-14 sm:w-16 lg:w-20 h-auto object-contain shrink-0 filter dark:invert mt-1"
-                />
-                <ScrollRevealTitle
-                  lines={['BEST CREATIVE &', 'DIGITAL AGENCY']}
-                  className="text-3xl sm:text-5xl lg:text-[52px] leading-[106%] uppercase font-barlow font-bold text-[#04000B] dark:text-white tracking-tight"
-                />
+                {/* Badge Icon & Heading with Letter Pop-up Animation */}
+                <div className="flex items-start gap-4 sm:gap-6 mb-5">
+                  <img
+                    src={ASSETS.agencyBadgeIcon}
+                    alt="Bytebly Badge"
+                    className="w-14 sm:w-16 lg:w-20 h-auto object-contain shrink-0 filter dark:invert mt-1"
+                  />
+                  <ScrollRevealTitle
+                    lines={['BEST CREATIVE &', 'DIGITAL AGENCY']}
+                    className="text-3xl sm:text-5xl lg:text-[52px] leading-[106%] uppercase font-barlow font-bold text-[#04000B] dark:text-white tracking-tight"
+                  />
+                </div>
               </div>
 
               {/* Description with authentic Bytebly copywriting */}
@@ -180,7 +209,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
               </ScrollRevealBox>
 
               {/* 3 Horizontal Interactive Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 lg:-ml-20 xl:-ml-28 relative z-10">
+              <div className="grid grid-cols-3 gap-2 sm:gap-5 lg:-ml-20 xl:-ml-28 relative z-10">
                 {pillars.map((pillar, idx) => {
                   const isHovered = hoveredCard === idx
                   const Icon = pillar.icon
@@ -193,7 +222,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
                         onClick={() => {
                           if (onNavigate) onNavigate(pillar.targetPage)
                         }}
-                        className={`group p-6 sm:p-7 rounded-[22px] cursor-pointer min-h-[190px] sm:min-h-[210px] flex flex-col justify-between transition-all duration-300 ease-out border ${
+                        className={`group p-3 sm:p-7 rounded-[16px] sm:rounded-[22px] cursor-pointer min-h-[140px] sm:min-h-[210px] flex flex-col justify-between transition-all duration-300 ease-out border ${
                           isHovered
                             ? 'bg-[#C9F31D] text-[#04000B] border-[#C9F31D] shadow-[0_20px_45px_rgba(201,243,29,0.38)] -translate-y-2 scale-[1.02]'
                             : 'bg-white dark:bg-[#16171B] border-black/8 dark:border-white/10 text-[#04000B] dark:text-white shadow-sm hover:bg-[#C9F31D] hover:text-[#04000B] hover:border-[#C9F31D] hover:shadow-[0_20px_45px_rgba(201,243,29,0.38)] hover:-translate-y-2'
@@ -202,30 +231,30 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
                         {/* Top row: Icon / Badge & Action */}
                         <div className="flex items-center justify-between">
                           <div
-                            className={`w-10 h-10 rounded-xl flex items-center justify-center font-barlow font-bold text-sm transition-all duration-300 ${
+                            className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center font-barlow font-bold text-xs sm:text-sm transition-all duration-300 ${
                               isHovered
                                 ? 'bg-[#04000B] text-[#C9F31D] scale-110 shadow-md'
                                 : 'bg-[#F2F3EF] dark:bg-[#222226] text-[#04000B] dark:text-white group-hover:bg-[#04000B] group-hover:text-[#C9F31D] group-hover:scale-110'
                             }`}
                           >
-                            <Icon className="w-5 h-5" />
+                            <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                           </div>
 
                           <div
-                            className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+                            className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
                               isHovered
                                 ? 'bg-[#04000B]/15 text-[#04000B] rotate-45 scale-110'
                                 : 'text-gray-400 opacity-60 group-hover:bg-[#04000B]/15 group-hover:text-[#04000B] group-hover:rotate-45 group-hover:opacity-100 group-hover:scale-110'
                             }`}
                           >
-                            <ArrowUpRight className="w-4 h-4" />
+                            <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4" />
                           </div>
                         </div>
 
                         {/* Bottom row: Tag, Title & Description */}
-                        <div className="mt-4">
+                        <div className="mt-2.5 sm:mt-4">
                           <div
-                            className={`text-[11px] font-barlow font-bold uppercase tracking-wider mb-1 transition-colors duration-300 ${
+                            className={`text-[9px] sm:text-[11px] font-barlow font-bold uppercase tracking-wider mb-0.5 sm:mb-1 transition-colors duration-300 ${
                               isHovered
                                 ? 'text-[#04000B]/75'
                                 : 'text-[#666666] dark:text-gray-400 group-hover:text-[#04000B]/75'
@@ -234,7 +263,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
                             {pillar.number} • {pillar.tag}
                           </div>
                           <div
-                            className={`text-[16px] sm:text-[17px] leading-[125%] font-barlow font-bold transition-colors duration-300 ${
+                            className={`text-[12px] sm:text-[17px] leading-[120%] sm:leading-[125%] font-barlow font-bold transition-colors duration-300 ${
                               isHovered
                                 ? 'text-[#04000B]'
                                 : 'text-[#04000B] dark:text-white group-hover:text-[#04000B]'

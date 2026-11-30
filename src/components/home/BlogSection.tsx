@@ -214,9 +214,9 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onPostClick }) => {
                     </div>
 
                     {/* Content Area */}
-                    <div className="p-6 sm:p-7">
+                    <div className="p-5 sm:p-7">
                       {/* Metadata Row */}
-                      <div className="flex items-center flex-wrap gap-y-1 gap-x-3 mb-3.5 text-[13px] sm:text-[14px] font-barlow font-medium text-[#666666] dark:text-gray-400">
+                      <div className="flex items-center flex-wrap gap-y-1 gap-x-3 mb-3 sm:mb-3.5 text-[13px] sm:text-[14px] font-barlow font-medium text-[#666666] dark:text-gray-400">
                         <span className="flex items-center gap-1.5 text-[#04000B] dark:text-gray-300 font-semibold">
                           <svg className="w-3.5 h-3.5 text-[#88A60A] dark:text-[#C9F31D]" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
@@ -234,19 +234,19 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onPostClick }) => {
                       </div>
 
                       {/* Title */}
-                      <h3 className="text-xl sm:text-[22px] leading-[130%] font-barlow font-semibold text-[#04000B] dark:text-white mb-3 group-hover:text-[#88A60A] dark:group-hover:text-[#C9F31D] transition-colors line-clamp-2">
+                      <h3 className="text-xl sm:text-[22px] leading-[130%] font-barlow font-semibold text-[#04000B] dark:text-white mb-0 sm:mb-3 group-hover:text-[#88A60A] dark:group-hover:text-[#C9F31D] transition-colors line-clamp-2">
                         {post.title}
                       </h3>
 
-                      {/* Excerpt */}
-                      <p className="text-[14px] sm:text-[15px] leading-[160%] font-barlow text-[#666666] dark:text-gray-400 mb-4 line-clamp-3">
+                      {/* Excerpt - Hidden on mobile view only */}
+                      <p className="hidden sm:block text-[14px] sm:text-[15px] leading-[160%] font-barlow text-[#666666] dark:text-gray-400 mb-4 line-clamp-3">
                         {post.excerpt}
                       </p>
                     </div>
                   </div>
 
-                  {/* Card Footer Divider & Action */}
-                  <div className="px-6 sm:px-7 pb-6 pt-3 border-t border-[#F2F3EF] dark:border-white/5 flex items-center justify-between">
+                  {/* Card Footer Divider & Action - Hidden on mobile view only */}
+                  <div className="hidden sm:flex px-6 sm:px-7 pb-6 pt-3 border-t border-[#F2F3EF] dark:border-white/5 items-center justify-between">
                     <span className="text-[14px] sm:text-[15px] font-barlow font-bold text-[#04000B] dark:text-white group-hover:text-[#88A60A] dark:group-hover:text-[#C9F31D] transition-colors">
                       Read Full Story
                     </span>

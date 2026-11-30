@@ -21,7 +21,7 @@ export const QuotesTestimonials: React.FC = () => {
       quote:
         'Collaborative efforts within the design team enabled us to come up with innovative solutions. Understanding the nuances of modern trends has really pushed our project outcomes to the next level.',
       name: 'Harsh Kotadiya',
-      role: 'Operational Manager',
+      role: 'COO & Full Stack Developer',
     },
   ]
 

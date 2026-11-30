@@ -3,9 +3,15 @@ import { ASSETS } from '../constants/assets'
 
 interface FooterProps {
   onNavigate?: (page: string) => void
+  onOpenInquiryPopup?: () => void
+  onOpenInquiriesViewer?: () => void
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onNavigate,
+  onOpenInquiryPopup,
+  onOpenInquiriesViewer,
+}) => {
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState(false)
 
@@ -100,6 +106,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const usefulLinks = [
     { label: 'About Us', action: () => handleLink('about') },
     { label: 'Contact', action: () => handleLink('contact') },
+    { label: 'Quick Inquiry', action: () => (onOpenInquiryPopup ? onOpenInquiryPopup() : handleLink('contact')) },
     { label: 'FAQS', action: () => setActiveModal('faqs') },
     { label: 'Services', action: () => handleLink('services') },
     { label: 'Term & Conditions', action: () => setActiveModal('terms') },

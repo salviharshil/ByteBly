@@ -40,7 +40,7 @@ const AnimatedClientCount: React.FC = () => {
   }, [inView])
 
   return (
-    <span ref={ref} className="text-5xl sm:text-6xl font-barlow font-semibold tabular-nums">
+    <span ref={ref} className="text-3xl sm:text-6xl font-barlow font-semibold tabular-nums">
       {count}
     </span>
   )
@@ -100,20 +100,20 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({ onViewAll }) => 
             </ScrollRevealBox>
           </div>
 
-          {/* Right Column: 2:3 Table (2 columns x 3 rows = 6 cells) */}
+          {/* Right Column: 3 Columns on Mobile (3x2), 2 Columns on Tablet/Desktop (2x3) */}
           <div className="w-full lg:w-7/12 lg:ml-[8.33333%] px-4">
             <ScrollRevealBox delay={150} yOffset={35}>
-              <div className="grid grid-cols-2 border-l border-b border-white/10">
+              <div className="grid grid-cols-3 sm:grid-cols-2 border-l border-b border-white/10">
                 
                 {/* Slot 1: 10+ Active Clients with count-up animation */}
-                <div className="min-h-[150px] p-6 flex flex-col justify-center items-center text-center border-t border-r border-white/10 bg-white/2">
+                <div className="min-h-[105px] sm:min-h-[150px] p-2.5 sm:p-6 flex flex-col justify-center items-center text-center border-t border-r border-white/10 bg-white/2">
                   <div className="flex items-center text-white">
                     <AnimatedClientCount />
-                    <span className="text-4xl sm:text-5xl font-barlow font-semibold text-[#C9F31D]">
+                    <span className="text-2xl sm:text-5xl font-barlow font-semibold text-[#C9F31D]">
                       +
                     </span>
                   </div>
-                  <span className="text-[18px] sm:text-[20px] font-barlow font-semibold text-[#CCCCCC] mt-1">
+                  <span className="text-[11px] sm:text-[20px] font-barlow font-semibold text-[#CCCCCC] mt-0.5 sm:mt-1 leading-tight text-center">
                     Active Clients
                   </span>
                 </div>
@@ -122,21 +122,21 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({ onViewAll }) => 
               {ASSETS.brandLogos.map((logo, idx) => (
                 <div
                   key={idx}
-                  className="min-h-[150px] p-6 flex items-center justify-center border-t border-r border-white/10 hover:bg-white/5 transition-colors group cursor-pointer"
+                  className="min-h-[105px] sm:min-h-[150px] p-2 sm:p-6 flex items-center justify-center border-t border-r border-white/10 hover:bg-white/5 transition-colors group cursor-pointer"
                 >
                   <img
                     src={logo}
                     alt={`Brand Logo ${idx + 1}`}
-                    className="max-h-12 max-w-[140px] w-auto h-auto object-contain brightness-0 invert opacity-75 group-hover:opacity-100 transition-opacity"
+                    className="max-h-7 sm:max-h-12 max-w-[70px] sm:max-w-[140px] w-auto h-auto object-contain brightness-0 invert opacity-75 group-hover:opacity-100 transition-opacity"
                   />
                 </div>
               ))}
 
               {/* Slot 6: View All button */}
-              <div className="min-h-[150px] p-6 flex items-center justify-center border-t border-r border-white/10">
+              <div className="min-h-[105px] sm:min-h-[150px] p-2 sm:p-6 flex items-center justify-center border-t border-r border-white/10">
                 <button
                   onClick={onViewAll}
-                  className="text-[18px] sm:text-[20px] uppercase font-barlow font-semibold text-white border-b-2 border-white hover:text-[#C9F31D] hover:border-[#C9F31D] transition-all"
+                  className="text-[12px] sm:text-[20px] uppercase font-barlow font-semibold text-white border-b-2 border-white hover:text-[#C9F31D] hover:border-[#C9F31D] transition-all whitespace-nowrap"
                 >
                   View All
                 </button>

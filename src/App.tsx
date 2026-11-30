@@ -9,11 +9,62 @@ import { ServicesPage } from './pages/ServicesPage'
 import { ProjectsPage } from './pages/ProjectsPage'
 import { BlogPage } from './pages/BlogPage'
 import { ContactPage } from './pages/ContactPage'
+import { InquiryPopupModal } from './components/inquiries/InquiryPopupModal'
+import { InquiriesModal } from './components/inquiries/InquiriesModal'
 
 export const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<string>('home')
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false)
   const [isDark, setIsDark] = useState<boolean>(false)
+  const [isInquiryPopupOpen, setIsInquiryPopupOpen] = useState<boolean>(false)
+  const [isInquiriesViewerOpen, setIsInquiriesViewerOpen] = useState<boolean>(false)
+
+  // 10-second automatic popup inquiry form after visiting the website
+  useEffect(() => {
+    // Check if visitor has already dismissed or completed the inquiry popup during this session
+    const hasDismissed = sessionStorage.getItem('bytebly_inquiry_popup_dismissed')
+    if (hasDismissed === 'true') {
+      return
+    }
+
+    const timer = setTimeout(() => {
+      const currentlyDismissed = sessionStorage.getItem('bytebly_inquiry_popup_dismissed')
+      if (currentlyDismissed !== 'true') {
+        setIsInquiryPopupOpen(true)
+      }
+    }, 10000) // 10 seconds of visiting website
+
+    return () => clearTimeout(timer)
+  }, [])
+
+  // Global listeners for opening inquiry popup or admin inquiries viewer
+  useEffect(() => {
+    const handleOpenInquiry = () => setIsInquiryPopupOpen(true)
+    const handleOpenViewer = () => setIsInquiriesViewerOpen(true)
+
+    window.addEventListener('bytebly:open-inquiry', handleOpenInquiry)
+    window.addEventListener('bytebly:open-inquiries-viewer', handleOpenViewer)
+
+    // Admin shortcut: Ctrl + Shift + I to view saved inquiries table
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) {
+        e.preventDefault()
+        setIsInquiriesViewerOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.removeEventListener('bytebly:open-inquiry', handleOpenInquiry)
+      window.removeEventListener('bytebly:open-inquiries-viewer', handleOpenViewer)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
+
+  const handleCloseInquiryPopup = () => {
+    setIsInquiryPopupOpen(false)
+    sessionStorage.setItem('bytebly_inquiry_popup_dismissed', 'true')
+  }
 
   // Handle dark mode toggle
   useEffect(() => {
@@ -78,20 +129,36 @@ export const App: React.FC = () => {
         {currentPage === 'contact' && <ContactPage onNavigate={handleNavigate} />}
       </div>
 
-      {/* Shared Footer matching design file */}
-      <Footer onNavigate={handleNavigate} />
+      {/* Shared Footer */}
+      <Footer
+        onNavigate={handleNavigate}
+        onOpenInquiryPopup={() => setIsInquiryPopupOpen(true)}
+        onOpenInquiriesViewer={() => setIsInquiriesViewerOpen(true)}
+      />
 
-      {/* Off-canvas Navigation Drawer matching JT-0 */}
+      {/* Off-canvas Navigation Drawer */}
       <OffCanvasMenu
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
         onNavigate={handleNavigate}
       />
 
-      {/* Floating Theme Switcher Pill matching JN-0 */}
+      {/* Floating Theme Switcher Pill */}
       <ThemeToggle
         isDark={isDark}
         onToggle={() => setIsDark(!isDark)}
+      />
+
+      {/* 10-Second Timed Inquiry Popup Modal for Website Visitors */}
+      <InquiryPopupModal
+        isOpen={isInquiryPopupOpen}
+        onClose={handleCloseInquiryPopup}
+      />
+
+      {/* Admin Inquiries & Google Sheet Manager Modal */}
+      <InquiriesModal
+        isOpen={isInquiriesViewerOpen}
+        onClose={() => setIsInquiriesViewerOpen(false)}
       />
     </div>
   )

@@ -2,10 +2,10 @@ import byteblyLogo from '../assets/bytebly-logo.png'
 import byteblyLogoWhite from '../assets/bytebly-logo-white.png'
 import byteblyIcon from '../assets/bytebly-icon.png'
 import heroBlob from '../assets/hero-blob.png'
-import harshilPatel from '../assets/harshil-patel.jpeg'
+import harshilPatel from '../assets/harshil-patel.png'
 import harshKotadiya from '../assets/harsh-kotadiya.png'
 import princeKotadiya from '../assets/prince-kotadiya.png'
-import harshSrivas from '../assets/harsh-srivas.png'
+//import harshSrivas from '../assets/harsh-srivas.png'
 import partnerPhoto from '../assets/partner-photo.png'
 import sanderiLogo from '../assets/sanderi-logo.png'
 import smsLogo from '../assets/sms-logo.png'
@@ -47,8 +47,8 @@ export const ASSETS = {
   team: {
     harshilPatel: harshilPatel,
     james: harshilPatel,
-    dalton: harshSrivas,
-    harshSrivas: harshSrivas,
+    // dalton: harshSrivas,
+    // harshSrivas: harshSrivas,
     harshKotadiya: harshKotadiya,
     princeKotadiya: princeKotadiya,
   },

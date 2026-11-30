@@ -11,14 +11,14 @@ interface CaseStudyCardProps {
 export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ onProjectClick }) => {
   const projects = [
     {
-      date: 'October 2024',
+      date: 'September 2026',
       title: 'Sanderi Exporters',
       lines: ['Sanderi', 'Exporters'],
       image: sanderiHeroImage,
       website: 'https://sanderiexporters.com/',
     },
     {
-      date: 'January 15, 2024',
+      date: 'October 2026',
       title: 'Gajanand Packaging Solutions',
       lines: ['Gajanand', 'Packaging', 'Solutions'],
       image: gajanandHeroImage,
